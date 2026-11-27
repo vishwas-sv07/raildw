@@ -1,0 +1,9 @@
+rejected_NULL_DELAY,1838
+rejected_BLANK_TRAIN,565
+rejected_EXTREME_DELAY,373
+rejected_SENTINEL_DELAY,929
+clean_before_dedupe,180666
+cancel_flags_fixed,5415
+rejected_rows,3705
+clean_final,178795
+raw_rows,184371

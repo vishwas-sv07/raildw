@@ -1,0 +1,5 @@
+size,experiment,variant,seconds,exit_code
+5m,join,replicated,195,0
+5m,join,default,355,0
+5m,combiner,on,484,0
+5m,combiner,off,484,0

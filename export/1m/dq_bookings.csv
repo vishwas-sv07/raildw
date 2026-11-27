@@ -1,0 +1,11 @@
+station_codes_fixed,10007
+clean_before_dedupe,987775
+rejected_BAD_DATE,7009
+rejected_BAD_FARE,5064
+rejected_BAD_CLASS,3073
+rejected_BLANK_PNR,2042
+rejected_NULL_FARE,10105
+age_filled_unk,20021
+rejected_rows,27293
+clean_final,972707
+raw_rows,1015068

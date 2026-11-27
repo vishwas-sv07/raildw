@@ -1,0 +1,7 @@
+data/raw_*/
+data/out_*/
+data/test.csv
+logs/
+*.log
+__pycache__/
+*.crc
