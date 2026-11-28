@@ -4,8 +4,9 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-EXPORT = os.path.expanduser("~/raildw/export")
-BENCH = os.path.expanduser("~/raildw/data/benchmark.csv")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXPORT = os.path.join(BASE, "export")
+BENCH = os.path.join(BASE, "data", "benchmark.csv")
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 GRADE_COLORS = {"Healthy": "#2e9e5b", "Watch": "#e0a030", "Critical": "#d64545"}
 ORDER = {"100k": 1, "1m": 2, "5m": 3}
@@ -30,7 +31,7 @@ st.set_page_config(page_title="RailDW", layout="wide")
 
 sizes = []
 if os.path.isdir(EXPORT):
-    sizes = sorted(os.listdir(EXPORT), key=lambda s: ORDER.get(s, 9))
+    sizes = sorted([d for d in os.listdir(EXPORT) if os.path.isdir(os.path.join(EXPORT, d))], key=lambda s: ORDER.get(s, 9))
 if not sizes:
     st.error("No exported data found in ~/raildw/export. Run the pipeline first.")
     st.stop()
@@ -200,7 +201,7 @@ elif page == "Benchmark":
     st.plotly_chart(px.bar(steps, x="step", y="seconds", color="size", barmode="group", facet_col="mode",
                            title="Time per Pig step (seconds)"))
     st.dataframe(b)
-    OPTIM = os.path.expanduser("~/raildw/data/optim.csv")
+    OPTIM = os.path.join(BASE, "data", "optim.csv")
     if os.path.exists(OPTIM):
         o = pd.read_csv(OPTIM).drop_duplicates(["size", "experiment", "variant"], keep="last")
         o["label"] = o["experiment"] + ": " + o["variant"]

@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS raildw;
+USE raildw;
+DROP TABLE IF EXISTS dim_train;
+CREATE EXTERNAL TABLE dim_train (train_no INT, train_name STRING, train_type STRING, src_station STRING, dest_station STRING, route STRING, zone STRING, distance_km INT, dep_hour INT) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/raildw/curated/5m/dim_train';
+DROP TABLE IF EXISTS dim_station;
+CREATE EXTERNAL TABLE dim_station (station_code STRING, station_name STRING, city STRING, state_name STRING, zone STRING, latitude DOUBLE, longitude DOUBLE) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/raildw/curated/5m/dim_station';
+DROP TABLE IF EXISTS dim_class;
+CREATE EXTERNAL TABLE dim_class (class_code STRING, class_name STRING, fare_per_km DOUBLE) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/raildw/curated/5m/dim_class';
+DROP TABLE IF EXISTS dim_date;
+CREATE EXTERNAL TABLE dim_date (date_key INT, full_date STRING, year_no INT, month_no INT, day_no INT, quarter_no INT, dow_no INT, is_weekend INT, season STRING, is_festival INT, festival_name STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/raildw/curated/5m/dim_date';
+DROP TABLE IF EXISTS fact_train_run;
+CREATE EXTERNAL TABLE fact_train_run (run_id STRING, date_key INT, train_no INT, dep_delay_min INT, arr_delay_min INT, is_cancelled INT, seats_total INT, seats_booked INT, occupancy_pct DOUBLE, is_late15 INT) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/raildw/curated/5m/fact_train_run';
+DROP TABLE IF EXISTS fact_booking;
+CREATE EXTERNAL TABLE fact_booking (pnr STRING, date_key INT, train_no INT, class_code STRING, from_station STRING, to_station STRING, fare INT, age_group STRING, status STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/raildw/curated/5m/fact_booking';
