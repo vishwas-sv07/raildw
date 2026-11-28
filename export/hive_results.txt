@@ -1,0 +1,39 @@
+query	n
+Q0 booking rows (Pig says 4863922)	4863922
+query
+Q1 top 10 most delayed trains
+t.train_no	t.train_name	runs	avg_delay
+86020	Patna Visakhapatnam Passenger	352	73.56
+38081	Vadodara Delhi Passenger	353	68.61
+83061	Dehradun Thiruvananthapuram Passenger	354	68.4
+59696	Dehradun Surat Mail	351	64.89
+44439	Kolkata Jodhpur Passenger	349	64.88
+48753	Prayagraj Dehradun Mail	346	62.04
+30258	Kanpur Varanasi Express	349	61.19
+60433	Dehradun Jaipur Passenger	358	59.74
+94608	Lucknow Mumbai Passenger	346	55.87
+25907	Lucknow Bhopal Express	352	55.79
+query
+Q2 revenue by class (paid tickets)
+c.class_name	tickets	revenue
+Third AC	518830	1372789121
+Sleeper	1507392	1242616399
+AC Chair Car	353585	817935460
+Second AC	159057	630645241
+Second Sitting	1632311	556511528
+First AC	12892	106620500
+query
+Q3 Northern Railway delay by month (fog effect)
+d.month_no	avg_delay
+1	42.77
+2	25.55
+3	24.96
+4	25.14
+5	25.65
+6	26.11
+7	25.41
+8	25.36
+9	25.3
+10	25.07
+11	26.62
+12	42.78

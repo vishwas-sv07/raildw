@@ -56,4 +56,4 @@ Requires Hadoop 2.10.2, Apache Pig 0.17.0, OpenJDK 8, Python 3 with streamlit, p
 ## Limits
 
 Data is synthetic and the cluster is a single node, so the results show correctness
-and headroom, not production-scale speed-ups. A Hive query layer is planned.
+and headroom, not production-scale speed-ups. Hive external tables over the curated warehouse answer the same questions in SQL (hive/*.hql), matching the Pig results.
